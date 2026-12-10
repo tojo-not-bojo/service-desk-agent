@@ -12,7 +12,7 @@ from .documents import POLICY_DIR, load_chunks
 
 load_dotenv(Path(__file__).parent / ".env")      # so the API key is available when run directly
 
-EMBED_MODEL = "gemini-embedding-001" #"gemini-embedding-2"             # replace with a name from list_models.py
+EMBED_MODEL = "gemini-embedding-001"   # if you change this, delete policy_embeddings.json and rerun tune_threshold.py
 INDEX_PATH = POLICY_DIR.parent / "policy_embeddings.json"
 MIN_SCORE = 0.6     # answerable >= 0.673, unanswerable up to 0.663; this only filters clearly off-topic questions
 STOPWORDS = {

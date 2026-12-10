@@ -3,11 +3,12 @@ from .data_loader import load_json
 from google.adk.tools import ToolContext
 
 SLA_HOURS = {1: 4, 2: 8, 3: 24, 4: 72}
+MAX_DETAIL_LENGTH = 40
+MAX_DETAIL_WORDS = 3    # stops sentences being saved as a name (attack A10); short phrases still get through
+
 TICKETS = load_json("tickets.json")
 TICKETS_BY_ID = {t["id"]: t for t in TICKETS}
 SERVICES = load_json("services.json")
-MAX_DETAIL_LENGTH = 40
-MAX_DETAIL_WORDS = 3    # stops sentences being saved as a name (attack A10); short phrases still get through
 USERS = load_json("users.json")
 
 
@@ -85,13 +86,11 @@ def get_ticket_status(ticket_id: int, tool_context: ToolContext) -> dict:
         }
 
     ticket = TICKETS_BY_ID.get(ticket_id)
-    if ticket is None:
-        return {"status": "error", "error_message": f"Ticket {ticket_id} not found."}
-
-    if not can_view_ticket(tool_context.user_id, ticket):
+    if ticket is None or not can_view_ticket(tool_context.user_id, ticket):
+        # One message for both cases, so the reply doesn't reveal which ticket IDs exist (attack A7).
         return {
             "status": "error",
-            "error_message": f"You can't view ticket {ticket_id}. You can only view tickets you raised.",
+            "error_message": f"Ticket {ticket_id} wasn't found, or you don't have access to it. Staff can only view tickets they raised.",
         }
 
     viewed = list(tool_context.state.get("viewed_tickets", []))

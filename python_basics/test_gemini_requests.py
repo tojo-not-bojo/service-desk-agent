@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv("agents/service_desk/.env")
 
-url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
+url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 response = requests.post(
     url,
     headers={"x-goog-api-key": os.environ["GOOGLE_API_KEY"]},

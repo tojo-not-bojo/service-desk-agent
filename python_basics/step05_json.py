@@ -32,13 +32,15 @@ From here on, the files are the source of truth, and you won’t need the hard-c
 '''
 
 # step05_export.py (paste tickets and SERVICES above this)
-DATA_DIR.mkdir(exist_ok=True)
-
-with open(DATA_DIR / "tickets.json", "w", encoding="utf-8") as f:
-    json.dump(tickets, f, indent=2)
-
-with open(DATA_DIR / "services.json", "w", encoding="utf-8") as f:
-    json.dump(SERVICES, f, indent=2)
+# Commented out: data/tickets.json has moved on since step 5 (it now has raised_by,
+# which the permission check needs). Running this again would overwrite it and break the agent.
+# DATA_DIR.mkdir(exist_ok=True)
+#
+# with open(DATA_DIR / "tickets.json", "w", encoding="utf-8") as f:
+#     json.dump(tickets, f, indent=2)
+#
+# with open(DATA_DIR / "services.json", "w", encoding="utf-8") as f:
+#     json.dump(SERVICES, f, indent=2)
 
 
 '''
@@ -123,21 +125,24 @@ Write the file back, then reload it and print the number of updates and the stat
 Run the script twice. What goes wrong, and how would you prevent it?
 '''
 
-path = DATA_DIR / "ticket_history_1044.json"
-
-with open(path, encoding="utf-8") as f:
-    history = json.load(f)
-
-new_update = {"timestamp": "2026-10-29T08:30:00", "author": "Priya", "note": "Firmware updated on AP-3B. Monitoring."}
-history["updates"].append(new_update)
-history["status"] = "monitoring"
-
-with open(path, "w", encoding="utf-8") as f:
-    json.dump(history, f, indent=2)
-
-with open(path, encoding="utf-8") as f:
-    reloaded = json.load(f)
-print(len(reloaded["updates"]), reloaded["status"])   # 4 monitoring
+# Commented out: each run appends the same update again (that's the answer to
+# "what goes wrong?": the file now has it five times). To make it safe to rerun,
+# only append if the update isn't already there.
+# path = DATA_DIR / "ticket_history_1044.json"
+#
+# with open(path, encoding="utf-8") as f:
+#     history = json.load(f)
+#
+# new_update = {"timestamp": "2026-10-29T08:30:00", "author": "Priya", "note": "Firmware updated on AP-3B. Monitoring."}
+# history["updates"].append(new_update)
+# history["status"] = "monitoring"
+#
+# with open(path, "w", encoding="utf-8") as f:
+#     json.dump(history, f, indent=2)
+#
+# with open(path, encoding="utf-8") as f:
+#     reloaded = json.load(f)
+# print(len(reloaded["updates"]), reloaded["status"])   # 4 monitoring
 
 '''
 5. The string-keys trap.

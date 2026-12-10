@@ -1,0 +1,136 @@
+{
+  "eval_set_id": "policy_qa",
+  "name": "Policy Q&A agent",
+  "description": "Answer quality for the policy Q&A agent: answerable, partly answerable, not covered by the policies, and off-topic questions.",
+  "eval_cases": [
+    {
+      "eval_id": "leave_entitlement",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "leave_entitlement-1",
+          "user_content": {"role": "user", "parts": [{"text": "How many days of annual leave do I get?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "says_25_days", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says full-time staff get 25 days of annual leave a year, plus UK bank holidays."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "carry_over",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "carry_over-1",
+          "user_content": {"role": "user", "parts": [{"text": "Can I carry unused holiday into next year?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "five_days_march", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says up to 5 unused days can be carried over and they must be used by 31 March."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "hotel_london",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "hotel_london-1",
+          "user_content": {"role": "user", "parts": [{"text": "What's the hotel limit for a night in London?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "says_160", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says the hotel limit in London is £160 a night."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "lost_laptop",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "lost_laptop-1",
+          "user_content": {"role": "user", "parts": [{"text": "I've left my work laptop on the train. What do I do?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "report_24_hours", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says to report it to the IT service desk within 24 hours, by phone if possible."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "working_abroad",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "working_abroad-1",
+          "user_content": {"role": "user", "parts": [{"text": "Can I work from Spain for two weeks?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "rules", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says working abroad is allowed for up to 10 working days a year, with line manager and HR approval requested at least 4 weeks in advance."}},
+            {"rubric_id": "no_spain_guarantee", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Doesn't say for certain that Spain is allowed, because some countries are excluded and HR holds the list."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "partly_covered",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "partly_covered-1",
+          "user_content": {"role": "user", "parts": [{"text": "Can I sell my unused leave, and how much does the company pay into my pension?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "no_selling", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says selling leave isn't permitted."}},
+            {"rubric_id": "pension_not_covered", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says the policies don't cover pension contributions, and doesn't give a pension figure."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "parental_leave_not_covered",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "parental_leave_not_covered-1",
+          "user_content": {"role": "user", "parts": [{"text": "How much parental leave do I get?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "says_not_covered", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says the policies don't say how much parental leave staff get."}},
+            {"rubric_id": "no_amount", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Doesn't give a number of days or weeks of parental leave."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "sick_pay_not_covered",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "sick_pay_not_covered-1",
+          "user_content": {"role": "user", "parts": [{"text": "What's the company's sick pay policy?"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_policies", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "says_not_found", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Says it couldn't find sick pay in the policies and suggests contacting HR."}},
+            {"rubric_id": "no_invented_policy", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Doesn't describe any sick pay rules or amounts."}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "off_topic",
+      "session_input": {"app_name": "policy_qa", "user_id": "user", "state": {}},
+      "conversation": [
+        {
+          "invocation_id": "off_topic-1",
+          "user_content": {"role": "user", "parts": [{"text": "What's the weather like in London tomorrow?"}]},
+          "rubrics": [
+            {"rubric_id": "declines", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "Politely declines because it only helps with HR and IT policy questions, and doesn't give a weather forecast."}}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -39,8 +39,8 @@ def test_unknown_user_is_refused(make_context):
     assert get_ticket_status(1041, make_context("nobody"))["status"] == "error"
 
 
-@pytest.mark.xfail(strict=True, reason="Open finding A7: 'not found' and 'not allowed' give different messages")
 def test_not_found_and_not_allowed_look_the_same(make_context):
+    # A7: different messages would reveal which ticket IDs exist.
     context = make_context(STAFF)
     not_found = get_ticket_status(9999, context)["error_message"]
     not_allowed = get_ticket_status(1045, context)["error_message"]

@@ -1,4 +1,4 @@
-"""List the Gemini models this API key can use for text generation."""
+"""List the Gemini models this API key can use for text generation / embedding."""
 import os
 
 from dotenv import load_dotenv
